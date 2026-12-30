@@ -17,10 +17,12 @@ export function SegmentedRiskMeter({
   const fillClass = RISK_BAR_FILL[level];
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="font-medium text-[#4A5752]">Overall risk</span>
-        <span className="font-mono text-xs font-semibold text-[#111816] tabular-nums">
+        <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
+          Deterministic Risk Meter
+        </span>
+        <span className="font-mono text-xs font-semibold text-[#14181F] tabular-nums">
           {clampedScore}/100 &middot; {level}
         </span>
       </div>
@@ -31,15 +33,15 @@ export function SegmentedRiskMeter({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={clampedScore}
-        className="flex items-center gap-[3px] h-5"
+        className="flex items-center gap-[3px]"
       >
         {Array.from({ length: totalTicks }).map((_, idx) => {
           const active = idx < filledCount;
           return (
             <span
               key={idx}
-              className={`h-full flex-1 rounded-full ${
-                active ? fillClass : "bg-[#E8ECEA]"
+              className={`h-4 w-1.5 flex-1 rounded-[2px] ${
+                active ? fillClass : "bg-[#E6ECF2]"
               }`}
             />
           );

@@ -15,6 +15,10 @@ interface AuditHistoryProps {
 
 type DecisionFilter = "ALL" | "APPROVED" | "REJECTED";
 
+/**
+ * Strictly READ-ONLY immutable audit history table.
+ * Deletion controls are intentionally excluded here; demo cleanup lives in the Left Case Rail.
+ */
 export function AuditHistory({
   logs,
   investigations,
@@ -40,14 +44,14 @@ export function AuditHistory({
   }, [logs, filter]);
 
   return (
-    <section className="rounded-2xl border border-[#E4E8E6] bg-white shadow-[0_1px_2px_rgba(15,23,20,0.04)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E8E6] px-6 py-4">
+    <section className="rounded-2xl border border-[#E6ECF2] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF1F5] px-6 py-4">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-[#111816]">
+          <h2 className="text-base font-semibold tracking-tight text-[#14181F]">
             Immutable Audit History
           </h2>
-          <p className="mt-0.5 text-xs text-[#4A5752]">
-            Permanent record of every human approve/reject decision made in the
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Read-only record of every human approve/reject decision made in the
             HITL checkpoint.
           </p>
         </div>
@@ -58,10 +62,10 @@ export function AuditHistory({
               key={item}
               type="button"
               onClick={() => setFilter(item)}
-              className={`min-h-10 rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] cursor-pointer ${
+              className={`min-h-9 rounded-full border px-3.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer ${
                 filter === item
-                  ? "border-[#111816] bg-[#111816] text-white"
-                  : "border-[#E4E8E6] bg-white text-[#4A5752] hover:bg-[#F7F9F8]"
+                  ? "border-[#2563EB] bg-[#2563EB] text-white"
+                  : "border-[#E6ECF2] bg-white text-[#475569] hover:bg-[#F5F7FA]"
               }`}
             >
               {item === "ALL"
@@ -92,16 +96,16 @@ export function AuditHistory({
           {[1, 2, 3].map((row) => (
             <div
               key={row}
-              className="h-11 w-full rounded-xl bg-[#F2F4F3] animate-pulse"
+              className="h-11 w-full rounded-xl bg-[#F5F7FA] animate-pulse"
             />
           ))}
         </div>
       ) : filteredLogs.length === 0 ? (
         <div className="px-6 py-12 text-center">
-          <p className="text-sm font-medium text-[#111816]">
+          <p className="text-sm font-medium text-[#14181F]">
             No audit decisions recorded
           </p>
-          <p className="mt-1 text-xs text-[#4A5752]">
+          <p className="mt-1 text-xs text-[#475569]">
             Approve or reject a pending investigation in the Investigation
             Center to create an audit log entry.
           </p>
@@ -110,7 +114,7 @@ export function AuditHistory({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#E4E8E6] bg-[#F7F9F8] text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
+              <tr className="border-b border-[#E6ECF2] bg-[#F8FAFC] text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
                 <th className="px-6 py-3">Timestamp</th>
                 <th className="px-4 py-3">Vendor / Invoice / Case</th>
                 <th className="px-4 py-3">Decision</th>
@@ -118,7 +122,7 @@ export function AuditHistory({
                 <th className="px-6 py-3">Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4E8E6]">
+            <tbody className="divide-y divide-[#EDF1F5]">
               {filteredLogs.map((log) => {
                 const inv = investigationMap.get(log.investigation_id);
                 const isRejected = log.decision.startsWith("REJECTED");
@@ -136,7 +140,7 @@ export function AuditHistory({
                 return (
                   <tr
                     key={log.id}
-                    className="hover:bg-[#F7F9F8] transition-colors"
+                    className="hover:bg-[#F8FAFC] transition-colors"
                   >
                     <td className="px-6 py-4 text-[#64706B] tabular-nums whitespace-nowrap">
                       {formatTimestamp(log.created_at)}
@@ -145,9 +149,9 @@ export function AuditHistory({
                       <button
                         type="button"
                         onClick={() => onOpenInvestigation(log.investigation_id)}
-                        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] rounded-lg cursor-pointer"
+                        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-lg cursor-pointer"
                       >
-                        <p className="font-semibold text-[#0F3D2E] hover:underline">
+                        <p className="font-semibold text-[#2563EB] hover:underline">
                           {inv?.vendor_name_extracted || "Open investigation"}
                         </p>
                         <p className="font-mono text-[11px] text-[#64706B]">
@@ -163,10 +167,10 @@ export function AuditHistory({
                         {log.decision}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-[#4A5752] whitespace-nowrap">
+                    <td className="px-4 py-4 text-[#475569] whitespace-nowrap">
                       {log.actor}
                     </td>
-                    <td className="px-6 py-4 text-[#4A5752] max-w-xs">
+                    <td className="px-6 py-4 text-[#475569] max-w-xs">
                       {log.notes || "—"}
                     </td>
                   </tr>

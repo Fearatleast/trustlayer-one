@@ -78,14 +78,14 @@ export function VendorRegistry({
   }
 
   return (
-    <section className="rounded-2xl border border-[#E4E8E6] bg-white shadow-[0_1px_2px_rgba(15,23,20,0.04)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E8E6] px-6 py-4">
+    <section className="rounded-2xl border border-[#E6ECF2] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.04)] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EDF1F5] px-6 py-4">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-[#111816]">
+          <h2 className="text-base font-semibold tracking-tight text-[#14181F]">
             Official Vendor Registry
           </h2>
-          <p className="mt-0.5 text-xs text-[#4A5752]">
-            Verified supplier bank accounts and domains used as the ground truth
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Verified supplier bank accounts and domains used as ground truth
             during investigations.
           </p>
         </div>
@@ -93,16 +93,16 @@ export function VendorRegistry({
         <button
           type="button"
           onClick={() => setShowForm((prev) => !prev)}
-          className="min-h-10 rounded-xl bg-[#0F3D2E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16523E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] cursor-pointer"
+          className="min-h-10 rounded-xl bg-[#14181F] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] cursor-pointer"
         >
-          {showForm ? "Cancel" : "Add Official Vendor"}
+          {showForm ? "Cancel" : "+ Add Official Vendor"}
         </button>
       </div>
 
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="border-b border-[#E4E8E6] bg-[#F7F9F8] px-6 py-4 space-y-3"
+          className="border-b border-[#EDF1F5] bg-[#F8FAFC] px-6 py-4 space-y-3"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <div>
@@ -118,7 +118,7 @@ export function VendorRegistry({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="PT Kopi Nusantara Sejati"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
 
@@ -135,7 +135,7 @@ export function VendorRegistry({
                 value={bank}
                 onChange={(e) => setBank(e.target.value)}
                 placeholder="BCA"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
 
@@ -152,7 +152,7 @@ export function VendorRegistry({
                 value={accountNumber}
                 onChange={(e) => setAccountNumber(e.target.value)}
                 placeholder="521-044-8821"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 font-mono text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 font-mono text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
 
@@ -169,7 +169,7 @@ export function VendorRegistry({
                 value={accountName}
                 onChange={(e) => setAccountName(e.target.value)}
                 placeholder="PT Kopi Nusantara Sejati"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
 
@@ -186,7 +186,7 @@ export function VendorRegistry({
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder="kopinusantara.co.id"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 font-mono text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 font-mono text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
 
@@ -203,7 +203,7 @@ export function VendorRegistry({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+62-811-2233-4455"
-                className="w-full min-h-10 rounded-xl border border-[#E4E8E6] bg-white px-3 py-2 font-mono text-xs text-[#111816] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E]"
+                className="w-full min-h-10 rounded-xl border border-[#E6ECF2] bg-white px-3 py-2 font-mono text-xs text-[#14181F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -221,7 +221,7 @@ export function VendorRegistry({
             <button
               type="submit"
               disabled={submitting}
-              className="min-h-10 rounded-xl bg-[#0F3D2E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16523E] disabled:opacity-50 cursor-pointer"
+              className="min-h-10 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer"
             >
               {submitting ? "Saving..." : "Save Official Vendor"}
             </button>
@@ -247,16 +247,16 @@ export function VendorRegistry({
           {[1, 2].map((row) => (
             <div
               key={row}
-              className="h-11 w-full rounded-xl bg-[#F2F4F3] animate-pulse"
+              className="h-11 w-full rounded-xl bg-[#F5F7FA] animate-pulse"
             />
           ))}
         </div>
       ) : vendors.length === 0 ? (
         <div className="px-6 py-12 text-center">
-          <p className="text-sm font-medium text-[#111816]">
+          <p className="text-sm font-medium text-[#14181F]">
             No official vendors registered
           </p>
-          <p className="mt-1 text-xs text-[#4A5752]">
+          <p className="mt-1 text-xs text-[#475569]">
             Run <code className="font-mono">supabase/seed.sql</code> or add an
             official vendor above to enable bank account verification.
           </p>
@@ -265,7 +265,7 @@ export function VendorRegistry({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[740px] text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#E4E8E6] bg-[#F7F9F8] text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
+              <tr className="border-b border-[#E6ECF2] bg-[#F8FAFC] text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
                 <th className="px-6 py-3">Vendor Name</th>
                 <th className="px-4 py-3">Official Account</th>
                 <th className="px-4 py-3">Account Holder</th>
@@ -274,25 +274,25 @@ export function VendorRegistry({
                 <th className="px-6 py-3">Added</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E4E8E6]">
+            <tbody className="divide-y divide-[#EDF1F5]">
               {vendors.map((v) => (
                 <tr
                   key={v.id}
-                  className="hover:bg-[#F7F9F8] transition-colors"
+                  className="hover:bg-[#F8FAFC] transition-colors"
                 >
-                  <td className="px-6 py-4 font-semibold text-[#111816]">
+                  <td className="px-6 py-4 font-semibold text-[#14181F]">
                     {v.name}
                   </td>
-                  <td className="px-4 py-4 font-mono text-[#111816] tabular-nums">
+                  <td className="px-4 py-4 font-mono text-[#14181F] tabular-nums">
                     {v.official_bank} {v.official_account_number}
                   </td>
-                  <td className="px-4 py-4 text-[#4A5752]">
+                  <td className="px-4 py-4 text-[#475569]">
                     {v.official_account_name}
                   </td>
-                  <td className="px-4 py-4 font-mono text-[#4A5752]">
+                  <td className="px-4 py-4 font-mono text-[#475569]">
                     {v.official_domain}
                   </td>
-                  <td className="px-4 py-4 font-mono text-[#4A5752] tabular-nums">
+                  <td className="px-4 py-4 font-mono text-[#475569] tabular-nums">
                     {v.verified_phone}
                   </td>
                   <td className="px-6 py-4 text-[#64706B] tabular-nums whitespace-nowrap">

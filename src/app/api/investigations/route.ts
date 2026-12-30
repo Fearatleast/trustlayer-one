@@ -36,3 +36,38 @@ export async function GET(request: Request) {
     return handleApiError(error, "Failed to fetch investigations");
   }
 }
+
+export async function DELETE() {
+  try {
+    const supabase = getSupabaseClient();
+
+    // Clear demo history tables only. NEVER touch `public.vendors`.
+    const { error: auditError } = await supabase
+      .from("audit_logs")
+      .delete()
+      .not("id", "is", null);
+    if (auditError) {
+      return NextResponse.json({ error: auditError.message }, { status: 500 });
+    }
+
+    const { error: approvalError } = await supabase
+      .from("approvals")
+      .delete()
+      .not("id", "is", null);
+    if (approvalError) {
+      return NextResponse.json({ error: approvalError.message }, { status: 500 });
+    }
+
+    const { error: invError } = await supabase
+      .from("investigations")
+      .delete()
+      .not("id", "is", null);
+    if (invError) {
+      return NextResponse.json({ error: invError.message }, { status: 500 });
+    }
+
+    return NextResponse.json({ reset: true });
+  } catch (error) {
+    return handleApiError(error, "Failed to reset demo investigations");
+  }
+}

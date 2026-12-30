@@ -38,6 +38,29 @@ export function cleanInlineMarkdown(text: string): string {
   return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
 }
 
+/**
+ * Splits a reasoning summary containing numbered items (`1. ... 2. ...`)
+ * into clean scannable bullet points, stripping raw inline markdown.
+ */
+export function splitReasoningPoints(text: string): string[] {
+  const cleaned = cleanInlineMarkdown(text).replace(/\r\n/g, "\n").trim();
+  if (!cleaned) return [];
+
+  const numberedSplit = cleaned
+    .split(/(?:^|\s+)(?=\d+\.\s+)/)
+    .map((part) => part.replace(/^\d+\.\s+/, "").trim())
+    .filter(Boolean);
+
+  if (numberedSplit.length >= 2) {
+    return numberedSplit;
+  }
+
+  return cleaned
+    .split(/\n+/)
+    .map((line) => line.replace(/^[-*]\s+/, "").trim())
+    .filter(Boolean);
+}
+
 export function isEnvSetupError(status: number, message: string): boolean {
   if (status === 503) return true;
   const lower = message.toLowerCase();

@@ -1,23 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-canvas: #f2f4f3;
+  --color-canvas: #f5f7fa;
   --color-surface: #ffffff;
-  --color-surface-muted: #f7f9f8;
-  --color-border-hairline: #e4e8e6;
-  --color-ink-primary: #111816;
-  --color-ink-secondary: #4a5752;
+  --color-surface-ice: #edf3fc;
+  --color-border-hairline: #e6ecf2;
+  --color-ink-primary: #14181f;
+  --color-ink-secondary: #475569;
   --color-ink-muted: #64706b;
-  --color-emerald-deep: #0f3d2e;
-  --color-emerald-hover: #16523e;
-  --color-emerald-card: #0f2d24;
+  --color-cobalt: #2563eb;
   --font-sans: var(--font-inter), "Inter", Arial, sans-serif;
   --font-heading: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", Arial, sans-serif;
 }
 
 body {
-  background-color: #f2f4f3;
-  color: #111816;
+  background-color: #f5f7fa;
+  color: #14181f;
   font-family: var(--font-inter), "Inter", Arial, sans-serif;
   text-wrap: pretty;
 }
@@ -30,6 +28,6 @@ h4 {
   text-wrap: balance;
 }
 
-.bento-priority-surface {
-  background: linear-gradient(135deg, #164839 0%, #0c241d 100%);
+.workspace-ice-backdrop {
+  background: linear-gradient(180deg, #f8faff 0%, #eef4ff 100%);
 }

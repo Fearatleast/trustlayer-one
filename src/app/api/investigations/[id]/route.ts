@@ -52,3 +52,33 @@ export async function GET(_request: Request, context: RouteContext) {
     return handleApiError(error, "Failed to fetch investigation details");
   }
 }
+
+export async function DELETE(_request: Request, context: RouteContext) {
+  try {
+    const { id: rawId } = await context.params;
+    const id = uuidSchema.parse(rawId);
+    const supabase = getSupabaseClient();
+
+    const { data: deleted, error: deleteError } = await supabase
+      .from("investigations")
+      .delete()
+      .eq("id", id)
+      .select("id")
+      .maybeSingle();
+
+    if (deleteError) {
+      return NextResponse.json({ error: deleteError.message }, { status: 500 });
+    }
+
+    if (!deleted) {
+      return NextResponse.json(
+        { error: "Investigation not found" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({ deletedId: id });
+  } catch (error) {
+    return handleApiError(error, "Failed to delete investigation");
+  }
+}
