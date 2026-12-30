@@ -1,0 +1,36 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env
+.env.local
+.env*.local
+
+# archived previous prototype
+.backup_agentic_os/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local internal handoff notes (keep out of public repo)
+AFK_SUMMARY.md
+READY_TO_TRY.md

@@ -1,0 +1,181 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { AuditLogRow, InvestigationRow } from "@/lib/types";
+import { formatTimestamp } from "@/lib/format";
+
+interface AuditHistoryProps {
+  logs: AuditLogRow[];
+  investigations: InvestigationRow[];
+  loading: boolean;
+  error: string | null;
+  onRetry: () => void;
+  onOpenInvestigation: (investigationId: string) => void;
+}
+
+type DecisionFilter = "ALL" | "APPROVED" | "REJECTED";
+
+export function AuditHistory({
+  logs,
+  investigations,
+  loading,
+  error,
+  onRetry,
+  onOpenInvestigation,
+}: AuditHistoryProps) {
+  const [filter, setFilter] = useState<DecisionFilter>("ALL");
+
+  const investigationMap = useMemo(
+    () => new Map(investigations.map((i) => [i.id, i])),
+    [investigations]
+  );
+
+  const filteredLogs = useMemo(() => {
+    if (filter === "ALL") return logs;
+    return logs.filter((log) =>
+      filter === "APPROVED"
+        ? log.decision.startsWith("APPROVED")
+        : log.decision.startsWith("REJECTED")
+    );
+  }, [logs, filter]);
+
+  return (
+    <section className="rounded-2xl border border-[#E4E8E6] bg-white shadow-[0_1px_2px_rgba(15,23,20,0.04)] overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E8E6] px-6 py-4">
+        <div>
+          <h2 className="text-base font-semibold tracking-tight text-[#111816]">
+            Immutable Audit History
+          </h2>
+          <p className="mt-0.5 text-xs text-[#4A5752]">
+            Permanent record of every human approve/reject decision made in the
+            HITL checkpoint.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {(["ALL", "APPROVED", "REJECTED"] as DecisionFilter[]).map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setFilter(item)}
+              className={`min-h-10 rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] cursor-pointer ${
+                filter === item
+                  ? "border-[#111816] bg-[#111816] text-white"
+                  : "border-[#E4E8E6] bg-white text-[#4A5752] hover:bg-[#F7F9F8]"
+              }`}
+            >
+              {item === "ALL"
+                ? "All"
+                : item === "APPROVED"
+                  ? "Approved"
+                  : "Rejected"}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {error && (
+        <div className="m-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#991B1B]">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="min-h-10 rounded-xl border border-[#FECACA] bg-white px-3 py-1 font-medium hover:bg-[#FEE2E2] cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="p-6 space-y-3">
+          {[1, 2, 3].map((row) => (
+            <div
+              key={row}
+              className="h-11 w-full rounded-xl bg-[#F2F4F3] animate-pulse"
+            />
+          ))}
+        </div>
+      ) : filteredLogs.length === 0 ? (
+        <div className="px-6 py-12 text-center">
+          <p className="text-sm font-medium text-[#111816]">
+            No audit decisions recorded
+          </p>
+          <p className="mt-1 text-xs text-[#4A5752]">
+            Approve or reject a pending investigation in the Investigation
+            Center to create an audit log entry.
+          </p>
+        </div>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-[#E4E8E6] bg-[#F7F9F8] text-[11px] font-medium uppercase tracking-[0.06em] text-[#64706B]">
+                <th className="px-6 py-3">Timestamp</th>
+                <th className="px-4 py-3">Vendor / Invoice / Case</th>
+                <th className="px-4 py-3">Decision</th>
+                <th className="px-4 py-3">Actor</th>
+                <th className="px-6 py-3">Notes</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E4E8E6]">
+              {filteredLogs.map((log) => {
+                const inv = investigationMap.get(log.investigation_id);
+                const isRejected = log.decision.startsWith("REJECTED");
+                const isBlocked = log.decision.includes("BLOCKED_FRAUD");
+                const isCleared = log.decision.includes("CLEARED_SAFE");
+
+                const badgeClass = isRejected
+                  ? "text-[#475569] bg-[#F1F5F9] border-[#E2E8F0]"
+                  : isBlocked
+                    ? "text-[#991B1B] bg-[#FEF2F2] border-[#FECACA]"
+                    : isCleared
+                      ? "text-[#166534] bg-[#F0FDF4] border-[#BBF7D0]"
+                      : "text-[#92400E] bg-[#FFFBEB] border-[#FDE68A]";
+
+                return (
+                  <tr
+                    key={log.id}
+                    className="hover:bg-[#F7F9F8] transition-colors"
+                  >
+                    <td className="px-6 py-4 text-[#64706B] tabular-nums whitespace-nowrap">
+                      {formatTimestamp(log.created_at)}
+                    </td>
+                    <td className="px-4 py-4">
+                      <button
+                        type="button"
+                        onClick={() => onOpenInvestigation(log.investigation_id)}
+                        className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3D2E] rounded-lg cursor-pointer"
+                      >
+                        <p className="font-semibold text-[#0F3D2E] hover:underline">
+                          {inv?.vendor_name_extracted || "Open investigation"}
+                        </p>
+                        <p className="font-mono text-[11px] text-[#64706B]">
+                          {inv?.invoice_number || "No invoice"} &middot;{" "}
+                          {log.investigation_id.slice(0, 8)}
+                        </p>
+                      </button>
+                    </td>
+                    <td className="px-4 py-4">
+                      <span
+                        className={`inline-flex rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${badgeClass}`}
+                      >
+                        {log.decision}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 text-[#4A5752] whitespace-nowrap">
+                      {log.actor}
+                    </td>
+                    <td className="px-6 py-4 text-[#4A5752] max-w-xs">
+                      {log.notes || "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
